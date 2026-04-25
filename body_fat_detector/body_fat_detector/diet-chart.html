@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Diet Chart by Fat Percentage</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                  url('https://images.unsplash.com/photo-1556740749-887f6717d7e4') no-repeat center/cover;
+      color: white;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.1);
+      padding: 25px;
+      border-radius: 15px;
+      width: 380px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+      transition: 0.3s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+      background: rgba(255,255,255,0.15);
+    }
+
+    .card h3 {
+      color: #90ee90;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 850px) {
+      .card {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🍽 Diet Plan Based on Body Fat Percentage</h1>
+
+  <div class="container">
+
+    <!-- Below Fat% -->
+    <div class="card">
+      <h3>⚠️ Below Normal Fat (%)</h3>
+      <ul>
+        <li><strong>Breakfast:</strong> Avocado toast, boiled eggs, fruit juice</li>
+        <li><strong>Lunch:</strong> Grilled chicken, brown rice, ghee, nuts</li>
+        <li><strong>Dinner:</strong> Lentil soup, sweet potato, milkshake</li>
+      </ul>
+    </div>
+
+    <!-- Normal Fat% -->
+    <div class="card">
+      <h3>✅ Normal Fat (%)</h3>
+      <ul>
+        <li><strong>Breakfast:</strong> Oats with fruits, milk or green tea</li>
+        <li><strong>Lunch:</strong> Roti, dal, salad, paneer</li>
+        <li><strong>Dinner:</strong> Quinoa, veggies, buttermilk</li>
+      </ul>
+    </div>
+
+    <!-- Borderline Fat% -->
+    <div class="card">
+      <h3>⚠️ Borderline High Fat (%)</h3>
+      <ul>
+        <li><strong>Breakfast:</strong> Low-fat yogurt, berries, boiled egg whites</li>
+        <li><strong>Lunch:</strong> Grilled tofu, steamed rice, green salad</li>
+        <li><strong>Dinner:</strong> Soup, boiled

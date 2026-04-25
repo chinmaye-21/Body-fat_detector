@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Find My Body Fat</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      position: relative;
+    }
+
+    /* More transparent and blended background */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                  url('https://images.indianexpress.com/2024/01/low-calorie-foods.jpg') no-repeat center center/cover;
+      z-index: -1;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.8);
+      color: white;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    .navbar ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+    }
+
+    .main-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      padding: 60px 30px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      width: 350px;
+      height: 400px;
+      padding: 25px;
+      background: rgba(0, 0, 0, 0.65);
+      color: white;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+      border-radius: 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.35;
+      z-index: 0;
+    }
+
+    .card.card-left {
+      clip-path: polygon(0% 0%, 100% 10%, 90% 100%, 0% 90%);
+    }
+
+    .card.card-right {
+      clip-path: polygon(10% 0%, 100% 0%, 100% 90%, 0% 100%);
+    }
+
+    .card.card-left::before {
+      background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT57t3oWIKAq1tiQIcsxEmJU2oe-K7C6ObnFyo6-yAU3QdMa_P2ZGuczrMbcD8tC1ydjM4&usqp=CAU');
+    }
+
+    .card.card-right::before {
+      background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZCbSkhQMRqdShj-Mg4uewEtU1bisN_K7X7Q&s');
+    }
+
+    .card h2 {
+      margin-bottom: 15px;
+      font-size: 24px;
+      z-index: 1;
+    }
+
+    .card .initial-msg {
+      cursor: pointer;
+      font-size: 18px;
+      padding: 15px;
+      background-color: rgba(0, 0, 0, 0.6);
+      border-radius: 12px;
+      font-style: italic;
+      z-index: 1;
+    }
+
+    .card .initial-msg:hover {
+      background-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .options {
+      display: none;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 20px;
+      z-index: 1;
+    }
+
+    .card a {
+      text-decoration: none;
+      background-color: rgba(0, 0, 0, 0.7);
+      color: white;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+
+    .card a:hover {
+      background-color: rgba(255, 255, 255, 0.9);
+      color: black;
+    }
+
+    @media (max-width: 768px) {
+      .main-section {
+        flex-direction: column;
+        padding: 20px;
+      }
+
+      .card {
+        width: 90%;
+        clip-path: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">Body Fat Detector</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="profile.html">Profile</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <section class="main-section">
+    <!-- Left Card -->
+    <div class="card card-left">
+      <h2>🧮 Start Your Assessment</h2>
+      <div class="initial-msg" onclick="toggleOptions('left')">
+        Provide your basic details to estimate your body fat percentage.
+      </div>
+      <div class="options" id="left-options">
+        <a href="fat-input-basic.html">📊 Use Simple Data</a>
+        <a href="fat-input-advanced.html">📈 Try Detailed Analysis</a>
+      </div>
+    </div>
+
+    <!-- Right Card -->
+    <div class="card card-right">
+      <h2>📘 Learn More</h2>
+      <div class="initial-msg" onclick="toggleOptions('right')">
+        Curious about what body fat percentage means? Let's dive deeper.
+      </div>
+      <div class="options" id="right-options">
+        <a href="fat-info.html">🧠 What is Body Fat %?</a>
+        <a href="fat-tips.html">💪 Tips to Stay Healthy</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function toggleOptions(side) {
+      const initial = document.querySelector(`.card-${side} .initial-msg`);
+      const options = document.getElementById(`${side}-options`);
+      initial.style.display = 'none';
+      options.style.display = 'flex';
+    }
+  </script>
+</body>
+</html>

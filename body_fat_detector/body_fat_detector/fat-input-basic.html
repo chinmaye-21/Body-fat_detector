@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Simple Body Fat Input</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                  url('https://images.indianexpress.com/2024/01/low-calorie-foods.jpg') no-repeat center center/cover;
+      color: white;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.8);
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    .navbar ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+    }
+
+    .main-section {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 30px;
+      padding: 60px 20px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      width: 350px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+      text-align: center;
+    }
+
+    .card h2 {
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+
+    input[type="number"] {
+      width: 80%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #1abc9c;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #16a085;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .highlight {
+      font-weight: bold;
+      color: #ffd700;
+    }
+
+    @media (max-width: 768px) {
+      .main-section {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">Body Fat Detector</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="profile.html">Profile</a></li>
+    </ul>
+  </nav>
+
+  <!-- Content -->
+  <section class="main-section">
+    <!-- Input Card -->
+    <div class="card">
+      <h2>🔢 Enter Body Fat %</h2>
+      <p>Please enter the body fat percentage you previously calculated.</p>
+      <input type="number" id="fatValue" placeholder="e.g. 25.5" step="0.1" />
+      <br>
+      <button onclick="analyzeFat()">Submit</button>
+    </div>
+
+    <!-- Output Card -->
+    <div class="card" id="resultCard">
+      <h2>📊 Your Results</h2>
+      <div class="result" id="resultText">Enter your value to get analysis.</div>
+    </div>
+  </section>
+
+  <script>
+    function analyzeFat() {
+      const value = parseFloat(document.getElementById('fatValue').value);
+      const result = document.getElementById('resultText');
+
+      if (isNaN(value) || value <= 0) {
+        result.innerHTML = "❗ Please enter a valid body fat percentage.";
+        return;
+      }
+
+      let level = '';
+      let risks = '';
+      let diet = '';
+
+      if (value < 6) {
+        level = 'Too Low ⚠️';
+        risks = '⚠️ Risk of fatigue, hormonal imbalance, and poor immunity.';
+        diet = '🥗 Include healthy fats like avocado, nuts, and full meals to gain safely.';
+      } else if (value >= 6 && value <= 24) {
+        level = 'Normal ✅';
+        risks = '🙂 No major health concerns. But monitor for drop/rise.';
+        diet = '🥦 Maintain a balanced diet with protein, good fats, and moderate carbs.';
+      } else if (value > 24 && value <= 30) {
+        level = 'Borderline High ⚠️';
+        risks = '🩺 Increased risk of diabetes, high blood pressure, and fatigue.';
+        diet = '🥬 Reduce sugar, processed foods. Add lean proteins, fiber-rich foods.';
+      } else {
+        level = 'Dangerous ❌';
+        risks = '💣 High risk of obesity-related conditions: heart disease, diabetes, joint pain.';
+        diet = '🍎 Switch to high-fiber, low-fat diet. Consult a nutritionist if needed.';
+      }
+
+      result.innerHTML = `
+        <div><span class="highlight">Status:</span> ${level}</div>
+        <div><span class="highlight">Health Insights:</span> ${risks}</div>
+        <div><span class="highlight">Diet Advice:</span> ${diet}</div>
+      `;
+    }
+  </script>
+
+</body>
+</html>

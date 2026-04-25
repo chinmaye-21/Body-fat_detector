@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Full-Day Calorie Calculation</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: url('https://images.indianexpress.com/2024/01/low-calorie-foods.jpg') no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.day-card {
+    width: 400px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(255, 255, 255, 0.3);
+}
+
+.meal-btn {
+    width: 90%;
+    margin: 10px 0;
+    padding: 10px;
+    background: #3498db;
+    border: none;
+    color: white;
+    font-size: 18px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.meal-btn:hover {
+    background: #2980b9;
+}
+
+.popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    width: 300px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    text-align: center;
+    z-index: 1000;
+}
+
+.popup input {
+    width: 90%;
+    margin: 5px 0;
+    padding: 8px;
+}
+
+.popup button {
+    width: 100%;
+    background: #27ae60;
+    color: white;
+    padding: 8px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+.popup button:hover {
+    background: #2ecc71;
+}
+
+.close-btn {
+    background: #c0392b;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Full-Day Card -->
+<div class="day-card">
+    <h2>Enter Your Full-Day Meals</h2>
+    <button class="meal-btn" onclick="openPopup('breakfast')">Breakfast</button>
+    <button class="meal-btn" onclick="openPopup('midday')">Midday Meal</button>
+    <button class="meal-btn" onclick="openPopup('dinner')">Dinner</button>
+    <button class="meal-btn" onclick="calculateTotalCalories()">Calculate Full-Day Calories</button>
+</div>
+
+<!-- Meal Popup -->
+<div id="meal-popup" class="popup">
+    <h3 id="meal-title"></h3>
+
+    <input type="text" id="food1" placeholder="Food (e.g., rice)">
+    <input type="number" id="qty1" placeholder="Quantity" min="1">
+
+    <input type="text" id="food2" placeholder="Food (e.g., dal)">
+    <input type="number" id="qty2" placeholder="Quantity" min="1">
+
+    <input type="text" id="food3" placeholder="Food (e.g., roti)">
+    <input type="number" id="qty3" placeholder="Quantity" min="1">
+
+    <button onclick="storeMeal()">Save Meal</button>
+    <button class="close-btn" onclick="closePopup()">Close</button>
+</div>
+
+<!-- Result Popup -->
+<div id="result-popup" class="popup">
+    <h3 id="result-title">Daily Health Report</h3>
+    <p id="total-calories"></p>
+    <p id="result-message"></p>
+    <button class="close-btn" onclick="closePopup()">Close</button>
+</div>
+
+<script>
+let selectedMeal = "";
+let dailyCalories = { breakfast: 0, midday: 0, dinner: 0 };
+let dailyFat = { breakfast: 0, midday: 0, dinner: 0 };
+
+const foodData = {
+    rice: { calories: 130, fat: 0.3 },
+    dal: { calories: 150, fat: 1.2 },
+    roti: { calories: 80, fat: 1.0 },
+    egg: { calories: 78, fat: 5.0 },
+    chicken: { calories: 200, fat: 8.0 },
+    fish: { calories: 180, fat: 7.0 },
+    milk: { calories: 103, fat: 4.8 },
+    vegetables: { calories: 50, fat: 0.2 },
+    fruits: { calories: 60, fat: 0.3 },
+    salad: { calories: 30, fat: 0.1 },
+    paneer: { calories: 265, fat: 20.0 },
+    butter: { calories: 100, fat: 11.0 },
+    bread: { calories: 75, fat: 1.2 },
+    banana: { calories: 105, fat: 0.3 },
+    paratha: { calories: 180, fat: 7.0 },
+    butter_roti: { calories: 120, fat: 4.5 },
+    naan: { calories: 260, fat: 8.5 },
+    butter_naan: { calories: 300, fat: 12.0 },
+    jeera_rice: { calories: 240, fat: 6.0 },
+    veg_pulao: { calories: 260, fat: 7.0 },
+    veg_biryani: { calories: 350, fat: 12.0 },
+    chicken_biryani: { calories: 420, fat: 15.0 },
+    rajma: { calories: 240, fat: 5.0 },
+    idli: { calories: 39, fat: 0.4 },
+    dosa: { calories: 168, fat: 6.0 },
+    masala_dosa: { calories: 250, fat: 10.0 },
+    vada: { calories: 135, fat: 9.0 },
+    upma: { calories: 192, fat: 6.5 },
+    pongal: { calories: 212, fat: 8.0 },
+    uttapam: { calories: 180, fat: 7.0 },
+    appam: { calories: 120, fat: 3.0 },
+    puttu: { calories: 330, fat: 5.0 },
+    curd_rice: { calories: 210, fat: 7.0 },
+    lemon_rice: { calories: 230, fat: 9.0 },
+    tamarind_rice: { calories: 250, fat: 10.0 },
+    coconut_rice: { calories: 270, fat: 14.0 },
+    sambar: { calories: 150, fat: 4.0 },
+    rasam: { calories: 40, fat: 0.5 },
+    vegetable_kurma: { calories: 180, fat: 12.0 },
+    avial: { calories: 140, fat: 8.0 },
+    poriyal: { calories: 110, fat: 6.0 },
+    payasam: { calories: 300, fat: 12.0 }
+};
+
+function openPopup(meal) {
+    selectedMeal = meal;
+    document.getElementById("meal-title").innerText =
+        "Enter Foods for " + meal.toUpperCase();
+    document.getElementById("meal-popup").style.display = "block";
+}
+
+function closePopup() {
+    document.getElementById("meal-popup").style.display = "none";
+    document.getElementById("result-popup").style.display = "none";
+}
+
+function storeMeal() {
+    let foods = [
+        { name: food1.value.toLowerCase(), qty: qty1.value },
+        { name: food2.value.toLowerCase(), qty: qty2.value },
+        { name: food3.value.toLowerCase(), qty: qty3.value }
+    ];
+
+    let calories = 0;
+    let fat = 0;
+
+    foods.forEach(f => {
+        if (foodData[f.name] && f.qty) {
+            calories += foodData[f.name].calories * f.qty;
+            fat += foodData[f.name].fat * f.qty;
+        }
+    });
+
+    dailyCalories[selectedMeal] = calories;
+    dailyFat[selectedMeal] = fat;
+
+    alert(selectedMeal.toUpperCase() + " meal saved!");
+    closePopup();
+}
+
+function calculateTotalCalories() {
+    let totalCalories =
+        dailyCalories.breakfast +
+        dailyCalories.midday +
+        dailyCalories.dinner;
+
+    let totalFat =
+        dailyFat.breakfast +
+        dailyFat.midday +
+        dailyFat.dinner;
+
+    let risk =
+        totalCalories > 3000 || totalFat > 80
+        ? "High risk of heart disease & obesity ❌"
+        : totalCalories > 2200 || totalFat > 50
+        ? "Moderate risk of diabetes & cholesterol ⚠️"
+        : "Healthy intake – no major risk ✅";
+
+    document.getElementById("total-calories").innerHTML =
+        `🔥 Total Calories: ${totalCalories} kcal<br>💧 Total Fat: ${totalFat.toFixed(2)} g`;
+
+    document.getElementById("result-message").innerText = risk;
+    document.getElementById("result-popup").style.display = "block";
+}
+</script>
+
+</body>
+</html>

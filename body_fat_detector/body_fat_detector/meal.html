@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meal-Based Calorie Calculation</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: url('https://images.indianexpress.com/2024/01/low-calorie-foods.jpg') no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Main Card */
+.meal-card {
+    width: 350px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(255, 255, 255, 0.3);
+}
+
+/* Buttons */
+.meal-btn {
+    width: 90%;
+    margin: 10px 0;
+    padding: 10px;
+    background: #f39c12;
+    border: none;
+    color: white;
+    font-size: 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.meal-btn:hover {
+    background: #e67e22;
+}
+
+/* Popup */
+.popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    width: 300px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    text-align: center;
+    z-index: 1000;
+}
+
+.popup input {
+    width: 90%;
+    margin: 5px 0;
+    padding: 8px;
+}
+
+.popup button {
+    background: #27ae60;
+    color: white;
+    padding: 8px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+    width: 100%;
+}
+.popup button:hover {
+    background: #2ecc71;
+}
+
+.close-btn {
+    background: #c0392b;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Meal Selection -->
+<div class="meal-card">
+    <h2>Select Your Meal</h2>
+    <button class="meal-btn" onclick="openPopup('breakfast')">Breakfast</button>
+    <button class="meal-btn" onclick="openPopup('midday')">Midday Meal</button>
+    <button class="meal-btn" onclick="openPopup('dinner')">Dinner</button>
+    <button class="meal-btn" onclick="calculateTotalCalories()">View Daily Calories</button>
+</div>
+
+<!-- Meal Input Popup -->
+<div id="meal-popup" class="popup">
+    <h3 id="meal-title"></h3>
+
+    <input type="text" id="food1" placeholder="Food item (e.g., rice)">
+    <input type="number" id="qty1" placeholder="Quantity" min="1">
+
+    <input type="text" id="food2" placeholder="Food item (e.g., dal)">
+    <input type="number" id="qty2" placeholder="Quantity" min="1">
+
+    <input type="text" id="food3" placeholder="Food item (e.g., roti)">
+    <input type="number" id="qty3" placeholder="Quantity" min="1">
+
+    <button onclick="calculateCalories()">Calculate</button>
+    <button class="close-btn" onclick="closePopup()">Close</button>
+</div>
+
+<!-- Result Popup -->
+<div id="result-popup" class="popup">
+    <h3 id="result-title"></h3>
+    <p id="calorie-details"></p>
+    <p id="total-calories"></p>
+    <p id="result-message"></p>
+    <button class="close-btn" onclick="closePopup()">Close</button>
+</div>
+
+<script>
+let selectedMeal = "";
+let dailyCalories = { breakfast: 0, midday: 0, dinner: 0 };
+
+/* Calories per unit */
+const foodCalories = {
+    rice: 130,
+    dal: 150,
+    roti: 80,
+    egg: 78,
+    chicken: 200,
+    fish: 180,
+    milk: 103,
+    vegetables: 50,
+    fruits: 60,
+    salad: 30,
+    paneer: 265,
+    bread: 75,
+    banana: 105,
+    idli: 39,
+    dosa: 168,
+    masala_dosa: 250,
+    vada: 135,
+    upma: 192,
+    pongal: 212,
+    uttapam: 180,
+    appam: 120,
+    puttu: 330,
+    chapati: 80,
+    curd_rice: 210,
+    lemon_rice: 230,
+    tamarind_rice: 250,
+    coconut_rice: 270,
+    sambar: 150,
+    rasam: 40,
+    vegetable_kurma: 180,
+    avial: 140,
+    kootu: 160,
+    poriyal: 110,
+    payasam: 300
+
+};
+
+function openPopup(meal) {
+    selectedMeal = meal;
+    document.getElementById("meal-title").innerText =
+        "Enter Foods for " + meal.toUpperCase();
+    document.getElementById("meal-popup").style.display = "block";
+}
+
+function closePopup() {
+    document.getElementById("meal-popup").style.display = "none";
+    document.getElementById("result-popup").style.display = "none";
+}
+
+function calculateCalories() {
+    let foods = [
+        { name: food1.value.toLowerCase(), qty: qty1.value },
+        { name: food2.value.toLowerCase(), qty: qty2.value },
+        { name: food3.value.toLowerCase(), qty: qty3.value }
+    ];
+
+    let total = 0;
+    let details = "";
+
+    foods.forEach(f => {
+        if (f.name && foodCalories[f.name] && f.qty) {
+            let cal = foodCalories[f.name] * f.qty;
+            total += cal;
+            details += `${f.name} (${f.qty}) → ${cal} kcal<br>`;
+        }
+    });
+
+    dailyCalories[selectedMeal] = total;
+
+    let message = total < 300
+        ? "Healthy meal 👍"
+        : total <= 700
+        ? "Average meal ⚠️"
+        : "High calorie meal ❌";
+
+    document.getElementById("result-title").innerText =
+        selectedMeal.toUpperCase() + " Calories";
+    document.getElementById("calorie-details").innerHTML = details;
+    document.getElementById("total-calories").innerHTML =
+        "<strong>Total: " + total + " kcal</strong>";
+    document.getElementById("result-message").innerText = message;
+
+    document.getElementById("meal-popup").style.display = "none";
+    document.getElementById("result-popup").style.display = "block";
+}
+
+function calculateTotalCalories() {
+    let total =
+        dailyCalories.breakfast +
+        dailyCalories.midday +
+        dailyCalories.dinner;
+
+    let message = total < 1500
+        ? "Healthy daily intake 👍"
+        : total <= 2500
+        ? "Average daily intake ⚠️"
+        : "High calorie intake ❌";
+
+    document.getElementById("result-title").innerText =
+        "Daily Calorie Summary";
+    document.getElementById("calorie-details").innerHTML = "";
+    document.getElementById("total-calories").innerHTML =
+        "<strong>Total Daily Calories: " + total + " kcal</strong>";
+    document.getElementById("result-message").innerText = message;
+
+    document.getElementById("result-popup").style.display = "block";
+}
+</script>
+
+</body>
+</html>

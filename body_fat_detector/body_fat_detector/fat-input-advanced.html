@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Advanced Body Fat Analysis</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+              url('https://images.indianexpress.com/2024/01/low-calorie-foods.jpg') no-repeat center/cover;
+  color: white;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background: rgba(0,0,0,0.8);
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.navbar ul li a {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+.main {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  padding: 60px 20px;
+}
+
+.card {
+  background: rgba(255,255,255,0.1);
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.5);
+  width: 380px;
+}
+
+.card h2 {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.card label {
+  display: block;
+  margin: 12px 0 4px;
+  font-size: 14px;
+}
+
+.card input, .card select {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  background: #27ae60;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+.error {
+  color: #ff4d4d;
+  font-size: 13px;
+  display: none;
+  margin-top: 4px;
+}
+
+.invalid {
+  border: 2px solid #ff4d4d !important;
+}
+
+button:hover {
+  background: #219150;
+}
+
+#resultCard { display: none; }
+
+.result p { margin: 10px 0; }
+
+.highlight { font-weight: bold; color: #ffd700; }
+
+@media (max-width:768px) {
+  .main { flex-direction: column; align-items: center; }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="logo">Body Fat Detector</div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="profile.html">Profile</a></li>
+  </ul>
+</nav>
+
+<section class="main">
+
+<!-- INPUT CARD -->
+<div class="card">
+  <h2>📏 Enter Your Measurements</h2>
+
+  <label>Age (years)</label>
+  <input type="text" id="age" maxlength="2">
+
+
+  <label>Height (cm)</label>
+  <input type="text" id="height" maxlength="3" inputmode="numeric">
+
+  <label>Weight (kg)</label>
+  <input type="text" id="weight" maxlength="3" >
+
+  <label>Gender</label>
+  <select id="gender">
+    <option value="">Select</option>
+    <option value="male">Male</option>
+    <option value="female">Female</option>
+  </select>
+
+  <label>Abdomen (cm)</label>
+  <input type="text" id="abdom" maxlength="3">
+
+  <label>Wrist (cm)</label>
+  <input type="text" id="wrist" maxlength="3">
+
+  <label>Hip (cm)</label>
+  <input type="text" id="hip" maxlength="3">
+
+  <label>Forearm (cm)</label>
+  <input type="text" id="forearm" maxlength="3">
+
+  <button onclick="analyzeAdvanced()">Analyze</button>
+</div>
+
+<!-- RESULT CARD -->
+<div class="card" id="resultCard">
+  <h2>📊 Detailed Analysis</h2>
+  <div class="result" id="advResult"></div>
+</div>
+
+</section>
+
+<script>
+function analyzeAdvanced() {
+  const age = +ageInput.value;
+  const height = +heightInput.value;
+  const weight = +weightInput.value;
+  const gender = genderSelect.value;
+
+  const a = +abdom.value;
+  const w = +wrist.value;
+  const h = +hip.value;
+  const f = +forearm.value;
+
+  if ([age,height,weight,a,w,h,f].some(v => v <= 0) || !gender) {
+    alert("Please fill all fields correctly.");
+    return;
+  }
+
+  /* Demo predictive formula */
+  let fat = (0.4 * a + 0.6 * h - 0.3 * w - 0.2 * f - 8).toFixed(1);
+
+  let status, risks, advice;
+
+  if (gender === "male") {
+    if (fat < 6) {
+      status = "Essential Fat (Low)";
+      risks = "Low energy, hormonal imbalance.";
+      advice = "Increase healthy fats & calories.";
+    } else if (fat <= 24) {
+      status = "Normal";
+      risks = "No major risks.";
+      advice = "Maintain balanced diet & exercise.";
+    } else {
+      status = "Obese";
+      risks = "Heart disease, diabetes risk.";
+      advice = "Reduce calories, increase activity.";
+    }
+  } else {
+    if (fat < 14) {
+      status = "Essential Fat (Low)";
+      risks = "Hormonal imbalance.";
+      advice = "Increase nutrient-dense foods.";
+    } else if (fat <= 31) {
+      status = "Normal";
+      risks = "No major risks.";
+      advice = "Continue healthy lifestyle.";
+    } else {
+      status = "Obese";
+      risks = "High metabolic risk.";
+      advice = "Diet control & medical guidance.";
+    }
+  }
+
+  resultCard.style.display = "block";
+  advResult.innerHTML = `
+    <p><span class="highlight">Estimated Body Fat:</span> ${fat}%</p>
+    <p><span class="highlight">Status:</span> ${status}</p>
+    <p><span class="highlight">Possible Risks:</span> ${risks}</p>
+    <p><span class="highlight">Diet Advice:</span> ${advice}</p>
+  `;
+}
+
+/* Shortcuts */
+const ageInput = document.getElementById("age");
+const heightInput = document.getElementById("height");
+const weightInput = document.getElementById("weight");
+const genderSelect = document.getElementById("gender");
+const abdom = document.getElementById("abdom");
+const wrist = document.getElementById("wrist");
+const hip = document.getElementById("hip");
+const forearm = document.getElementById("forearm");
+const resultCard = document.getElementById("resultCard");
+const advResult = document.getElementById("advResult");
+</script>
+
+</body>
+</html>

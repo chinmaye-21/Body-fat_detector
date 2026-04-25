@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find My Body Fat</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      position: relative;
+    }
+
+    /* Background Image with Slight Transparency */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://images.indianexpress.com/2024/01/low-calorie-foods.jpg') no-repeat center center/cover;
+      filter: brightness(0.75);
+      z-index: -1;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.8);
+      color: white;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    .navbar ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+    }
+
+    .service-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      padding: 60px 20px;
+    }
+
+    .service-card {
+      width: 320px;
+      height: 340px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 15px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease-in-out;
+      padding: 20px;
+    }
+
+    .service-card:hover {
+      transform: scale(1.05);
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .button-container {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    .service-card a {
+      text-decoration: none;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      background: rgba(0, 0, 0, 0.8);
+      padding: 12px 15px;
+      border-radius: 8px;
+      text-align: center;
+      width: 220px;
+      transition: background 0.3s ease-in-out;
+    }
+
+    .service-card a:hover {
+      background: rgba(255, 255, 255, 0.9);
+      color: black;
+    }
+
+    .service-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 15px;
+      position: absolute;
+      z-index: 1;
+      filter: brightness(0.5);
+    }
+
+    #diet-text {
+      font-size: 18px;
+      color: white;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .service-container {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo">Body Fat Detector</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="profile.html">Profile</a></li>
+    </ul>
+  </nav>
+
+  <!-- Service Cards -->
+  <section class="service-container">
+
+    <!-- Card 1: Fat Calculation Options -->
+    <div class="service-card" style="clip-path: polygon(10% 0%, 90% 0%, 100% 80%, 0% 100%);">
+      <div class="button-container">
+        <a href="meal.html">🍽 Calculate Calories Per Meal</a>
+        <a href="full-day.html">📅 Calculate Calories for Whole Day</a>
+      </div>
+      <img class="service-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT57t3oWIKAq1tiQIcsxEmJU2oe-K7C6ObnFyo6-yAU3QdMa_P2ZGuczrMbcD8tC1ydjM4&usqp=CAU" alt="Meal Calculation">
+    </div>
+
+    <!-- Card 2: Diet Info Interaction -->
+    <div class="service-card" style="clip-path: polygon(5% 0%, 95% 5%, 100% 95%, 0% 100%);">
+      <div class="button-container" id="diet-container">
+        <p id="diet-text">
+          Want to know what diet is best based on your fat level?
+        </p>
+        <a href="diet-chart.html" style="display: none;" id="diet-link">📋 View Ideal Diet Plan</a>
+      </div>
+      <img class="service-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZCbSkhQMRqdShj-Mg4uewEtU1bisN_K7X7Q&s" alt="Diet Info">
+    </div>
+
+  </section>
+
+  <script>
+    const text = document.getElementById('diet-text');
+    const link = document.getElementById('diet-link');
+    text.addEventListener('click', () => {
+      text.style.display = 'none';
+      link.style.display = 'inline-block';
+    });
+  </script>
+</body>
+</html>
